@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyoboz Web-Cluster | Digital Innovation Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; 
+      line-height: 1.7; 
+      color: #2c3e50; 
+      scroll-behavior: smooth; 
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+      min-height: 100vh;
+    }
+    
+    /* Header / Navbar */
+    header { 
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff; 
+      padding: 1rem 0;
+      position: sticky; 
+      top: 0; 
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    nav a { 
+      color: #fff; 
+      margin-left: 2rem; 
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    nav a:hover { 
+      color: #64b5f6; 
+      transform: translateY(-2px);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #64b5f6;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Sections */
+    section { 
+      padding: 6rem 2rem; 
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    section h1 { 
+      font-size: 3.2rem; 
+      margin-bottom: 1.5rem; 
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    
+    section h2 { 
+      font-size: 2.5rem; 
+      margin-bottom: 1.5rem; 
+      color: #1e3c72;
+      font-weight: 700;
+    }
+    
+    section p { 
+      font-size: 1.2rem;
+      max-width: 800px; 
+      margin: 0 auto 2rem auto; 
+      color: #5a6c7d;
+      line-height: 1.8;
+    }
+    
+    /* Hero Section */
+    #home {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 0 0 50px 50px;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: #1e3c72;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    
+    /* Projects Section */
+    .projects-coming-soon {
+      background: #fff;
+      border: 2px dashed #e0e6ed;
+      border-radius: 12px;
+      padding: 4rem 2rem;
+      margin: 3rem auto;
+      max-width: 600px;
+    }
+    
+    .projects-coming-soon h3 {
+      color: #7b8794;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .projects-coming-soon p {
+      color: #a0aec0;
+      font-size: 1rem;
+    }
+    
+    /* About Section */
+    #about {
+      background: #f8fafc;
+    }
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    
+    .about-card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    
+    .about-card h3 {
+      color: #1e3c72;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    /* Contact Form */
+    #contact {
+      background: #fff;
+    }
+    
+    form { 
+      max-width: 600px; 
+      margin: 3rem auto; 
+      text-align: left;
+      background: #f8fafc;
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    
+    form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 1rem;
+    }
+    
+    input, textarea { 
+      width: 100%; 
+      padding: 1rem; 
+      margin-bottom: 1.5rem; 
+      border: 2px solid #e2e8f0; 
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: inherit;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    }
+    
+    .button { 
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff; 
+      padding: 1rem 2.5rem; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(42, 82, 152, 0.3);
+    }
+    
+    .button:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(42, 82, 152, 0.4);
+    }
+    
+    /* Footer */
+    footer { 
+      background: #1a202c;
+      color: #a0aec0;
+      text-align: center; 
+      padding: 3rem 2rem; 
+      font-size: 1rem;
+    }
+    
+    footer p {
+      margin-bottom: 1rem;
+    }
+    
+    .social-section {
+      margin: 2rem 0;
+    }
+    
+    .social-section h3 {
+      color: #fff;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .social-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .social-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+    
+    .social-item a {
+      color: #a0aec0;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .social-item i {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .social-item span {
+      font-size: 0.9rem;
+    }
+    
+    .social-item:hover a {
+      color: #64b5f6;
+    }
+    
+    .footer-links {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    
+    .footer-links a { 
+      color: #64b5f6; 
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .footer-links a:hover { 
+      color: #fff;
+    }
+    
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2d3748;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav a {
+        margin: 0 1rem;
+      }
+      
+      section h1 {
+        font-size: 2.5rem;
+      }
+      
+      section h2 {
+        font-size: 2rem;
+      }
+      
+      section {
+        padding: 4rem 1rem;
+      }
+      
+      form {
+        margin: 2rem 1rem;
+        padding: 2rem;
+      }
+      
+      .social-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Nyoboz Web-Cluster</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h1>Nyoboz Web-Cluster</h1>
+    <p class="hero-subtitle">Digital Innovation Hub</p>
+    <p>Your premier destination for cutting-edge digital solutions. We craft innovative web applications, tools, and digital experiences that drive results.</p>
+    
+    <div class="projects-coming-soon">
+      <h3>Projects Portfolio</h3>
+      <p>Our showcase of innovative digital solutions will be featured here soon. Stay tuned for exciting launches.</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Nyoboz</h2>
+    <p>Nyoboz Web-Cluster represents the convergence of creativity and technology. We are a forward-thinking digital agency specializing in comprehensive web solutions that empower businesses and individuals to thrive in the digital landscape.</p>
+    
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Innovation First</h3>
+        <p>We leverage cutting-edge technologies and industry best practices to deliver solutions that are not just current, but future-ready.</p>
+      </div>
+      <div class="about-card">
+        <h3>Quality Assurance</h3>
+        <p>Every project undergoes rigorous testing and quality control to ensure optimal performance, security, and user experience.</p>
+      </div>
+      <div class="about-card">
+        <h3>Client Partnership</h3>
+        <p>We believe in collaborative relationships, working closely with our clients to understand their vision and exceed their expectations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Get In Touch</h2>
+    <p>Ready to bring your digital vision to life? Let's discuss how we can help you achieve your goals with innovative web solutions.</p>
+    
+    <form netlify method="POST">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required placeholder="Enter your full name">
+      
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required placeholder="Enter your email address">
+      
+      <label for="company">Company/Organization</label>
+      <input type="text" id="company" name="company" placeholder="Enter your company name (optional)">
+      
+      <label for="message">Project Details *</label>
+      <textarea id="message" name="message" rows="6" required placeholder="Tell us about your project, goals, and how we can help you succeed"></textarea>
+      
+      <button type="submit" class="button">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-section">
+      <h3>Connect With Us</h3>
+      <div class="social-grid">
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+            <span>Facebook</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-tiktok"></i>
+            <span>TikTok</span>
+          </a>
+        </div>
+        <div class="social-item">
+          <a href="#" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2025 Nyoboz Web-Cluster. All rights reserved.</p>
+      <p>Crafting digital experiences that matter.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Form submission handling
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const button = this.querySelector('.button');
+      const originalText = button.textContent;
+      
+      button.textContent = 'Sending...';
+      button.disabled = true;
+      
+      // Reset button after form submission
+      setTimeout(() => {
+        button.textContent = 'Message Sent!';
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.disabled = false;
+        }, 2000);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
